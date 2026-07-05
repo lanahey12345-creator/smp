@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SimTrade — Panel Admin (Demo)</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  body{ background: var(--bg); }
+</style>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<div class="admin-shell">
+  <div class="disclaimer-strip" style="margin:-20px -18px 20px; border-radius:0;">
+    PANEL ADMIN SIMULASI — mengontrol data demo di browser ini saja, bukan sistem uang nyata
+  </div>
+
+  <div class="admin-header">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-name">SimTrade Admin</div>
+        <div class="brand-tag">Panel Kontrol Demo</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-ghost" id="pauseBtn" onclick="toggleMarketPause()">⏸ Pause Market</button>
+      <a href="index.html"><button class="btn btn-ghost">← Ke Aplikasi</button></a>
+    </div>
+  </div>
+
+  <div class="admin-grid" id="statCards"></div>
+
+  <div class="section-title">Kontrol Harga Real-Time per Aset</div>
+  <div class="table-wrap card">
+    <table id="assetTable"></table>
+  </div>
+
+  <div class="section-title">Tambah Aset Baru</div>
+  <div class="card">
+    <div class="grid-2">
+      <div class="input-group">
+        <label class="input-label">ID (unik, huruf kecil)</label>
+        <input class="input" id="newAssetId" placeholder="cth: doge" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Nama</label>
+        <input class="input" id="newAssetName" placeholder="cth: Dogecoin" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Simbol</label>
+        <input class="input" id="newAssetSymbol" placeholder="cth: DOGE" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Kategori</label>
+        <select id="newAssetCategory">
+          <option value="crypto">Kripto</option>
+          <option value="emas">Emas</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Harga Awal (Rp)</label>
+        <input class="input" id="newAssetPrice" type="number" placeholder="cth: 5000" />
+      </div>
+      <div class="input-group">
+        <label class="input-label">Warna Aksen</label>
+        <input class="input" id="newAssetColor" type="text" placeholder="#22C55E" value="#22C55E" />
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="addNewAsset()">Tambah Aset</button>
+  </div>
+
+  <div class="section-title">Kelola Pengaturan Umum</div>
+  <div class="card grid-2">
+    <div class="input-group">
+      <label class="input-label">Saldo Awal Registrasi (Rp)</label>
+      <input class="input" id="settingInitialBalance" type="number" />
+    </div>
+    <div class="input-group">
+      <label class="input-label">Minimal Withdraw (Rp)</label>
+      <input class="input" id="settingMinWithdraw" type="number" />
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="saveGeneralSettings()">Simpan Pengaturan</button>
+
+  <div class="section-title">Kelola User</div>
+  <div class="table-wrap card">
+    <table id="userTable"></table>
+  </div>
+
+  <div class="section-title">Kelola Withdraw</div>
+  <div class="table-wrap card">
+    <table id="withdrawTable"></table>
+  </div>
+
+  <div class="section-title">Log Aktivitas</div>
+  <div class="table-wrap card">
+    <table id="logTable"></table>
+  </div>
+</div>
+
+<script src="sim-core.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

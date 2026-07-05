@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>SimTrade — Simulasi Investasi</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- ================= AUTH SCREEN ================= -->
+<div class="auth-wrap" id="authScreen">
+  <div class="auth-logo">S</div>
+  <div class="auth-card card glow-card">
+    <div id="authFormArea">
+      <div class="auth-title" id="authTitle">Masuk ke SimTrade</div>
+      <div class="auth-sub">Simulasi investasi — bukan uang / transaksi nyata</div>
+
+      <div id="loginForm">
+        <div class="input-group">
+          <label class="input-label">Username</label>
+          <input class="input" id="loginUsername" placeholder="Username kamu" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <input class="input" id="loginPassword" type="password" placeholder="Password" />
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doLogin()">Masuk</button>
+        <div class="auth-switch">Belum punya akun? <b onclick="toggleAuth('register')">Daftar</b></div>
+      </div>
+
+      <div id="registerForm" style="display:none;">
+        <div class="input-group">
+          <label class="input-label">Username</label>
+          <input class="input" id="regUsername" placeholder="Username unik" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Email</label>
+          <input class="input" id="regEmail" type="email" placeholder="Email kamu" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Password</label>
+          <input class="input" id="regPassword" type="password" placeholder="Buat password" />
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doRegister()">Daftar & Mulai</button>
+        <div class="auth-switch">Sudah punya akun? <b onclick="toggleAuth('login')">Masuk</b></div>
+      </div>
+    </div>
+    <div class="sim-disclaimer">
+      ⚠️ SimTrade adalah aplikasi <b>simulasi edukasi</b>. Saldo, harga, dan transaksi
+      di dalamnya sepenuhnya virtual, tersimpan di browser kamu sendiri (localStorage),
+      dan tidak melibatkan uang atau aset nyata dalam bentuk apa pun.
+    </div>
+  </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="app" style="display:none;">
+  <div class="disclaimer-strip">SIMULASI EDUKASI — bukan uang / transaksi nyata</div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-name">SimTrade</div>
+        <div class="brand-tag">Simulasi</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="balance-pill" id="topBalance">Rp0</div>
+      <div class="icon-btn" onclick="toggleNotifPanel()">
+        🔔
+        <span class="bell-badge" id="bellBadge" style="display:none;">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="notifPanel" class="notif-panel" style="display:none;"></div>
+
+  <div id="viewArea"></div>
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<div class="bottom-nav" id="bottomNav" style="display:none;">
+  <button class="nav-item" data-view="dashboard" onclick="goView('dashboard')">
+    <span class="nav-ico">🏠</span><span>Dashboard</span>
+  </button>
+  <button class="nav-item" data-view="market" onclick="goView('market')">
+    <span class="nav-ico">📈</span><span>Market</span>
+  </button>
+  <button class="nav-item" data-view="buy" onclick="goView('buy')">
+    <span class="nav-ico">🟢</span><span>Beli</span>
+  </button>
+  <button class="nav-item" data-view="sell" onclick="goView('sell')">
+    <span class="nav-ico">🔴</span><span>Jual</span>
+  </button>
+  <button class="nav-item" data-view="portfolio" onclick="goView('portfolio')">
+    <span class="nav-ico">💼</span><span>Portofolio</span>
+  </button>
+  <button class="nav-item" data-view="withdraw" onclick="goView('withdraw')">
+    <span class="nav-ico">💸</span><span>Withdraw</span>
+  </button>
+  <button class="nav-item" data-view="history" onclick="goView('history')">
+    <span class="nav-ico">🕘</span><span>Riwayat</span>
+  </button>
+  <button class="nav-item" data-view="profile" onclick="goView('profile')">
+    <span class="nav-ico">👤</span><span>Profil</span>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="sim-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
